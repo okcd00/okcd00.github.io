@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>简历访问 · Dian Chen</title>
+<style>
+:root{color-scheme:light dark;font:16px/1.5 system-ui,sans-serif}
+body{margin:0}main{max-width:26rem;margin:clamp(2rem,12vh,8rem) auto;padding:1.25rem}
+h1{margin:0 0 1rem}label,input{display:block}
+input,button{box-sizing:border-box;font:inherit;padding:.65rem;margin:.4rem 0}
+input{width:100%;max-width:24rem}button{cursor:pointer}
+#resume-status:not(:empty){font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>访问简历</h1>
+<form id="resume-form">
+<label for="resume-password">请输入访问密码</label>
+<input id="resume-password" type="password" autocomplete="off" required>
+<button type="submit">查看 PDF</button>
+</form>
+<p id="resume-status" role="alert"></p>
+<noscript>请启用 JavaScript 后再输入密码。</noscript>
+<p><a href="/about/">返回研究主页</a></p>
+</main>
+<script>
+(() => {
+  "use strict";
+  const form = document.getElementById("resume-form");
+  const input = document.getElementById("resume-password");
+  const status = document.getElementById("resume-status");
+  function check(value) {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Shanghai", month: "2-digit", day: "2-digit"
+    }).formatToParts(new Date());
+    const date = type => parts.find(part => part.type === type).value;
+    if (value === "dianchen" + date("month") + date("day")) {
+      window.location.replace("/assets/ICT_Dian_Chen_NLP_Researcher_CN.pdf");
+      return;
+    }
+    status.textContent = "密码不对，您无法访问简历。";
+    input.setAttribute("aria-invalid", "true");
+    input.focus();
+  }
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    check(input.value);
+  });
+  const url = new URL(window.location.href);
+  const supplied = url.searchParams.getAll("password");
+  if (supplied.length) {
+    window.history.replaceState(null, "", url.pathname);
+    check(supplied.length === 1 ? supplied[0] : "");
+  }
+})();
+</script>
+</body>
+</html>
