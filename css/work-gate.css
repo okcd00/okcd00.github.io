@@ -1,0 +1,6 @@
+.work-gate{max-width:38rem;margin:1rem auto;padding:1.25rem;border:1px solid currentColor;border-radius:14px}
+.work-gate h2{margin:0 0 .5rem}
+.work-gate label,.work-gate input{display:block}
+.work-gate input{box-sizing:border-box;width:100%;max-width:24rem;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;padding:.65rem;margin:.5rem 0}
+.work-gate button{font:inherit;cursor:pointer}
+.work-gate [role=alert]{margin: .5rem 0;color:#ec8181}
