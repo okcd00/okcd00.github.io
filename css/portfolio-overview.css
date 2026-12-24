@@ -19,3 +19,15 @@
 /* Legacy discovery deep links are anchors, not flex children with visual spacing. */
 #overview #discovery-recall{position:relative}
 #overview #discovery-recall>span[id^="discovery-"]{position:absolute;top:0;left:0;width:0;height:0;pointer-events:none;scroll-margin-top:108px}
+
+/* Semantic vector badges, scoped to actual project cards. No text placeholders. */
+#overview .contribution-card .contribution-heading:has(.project-glyph){align-items:center;gap:11px}
+#overview .contribution-card .project-glyph{--glyph-tone:#84dfd0;--glyph-bg:#1b3840;--glyph-edge:#3f6868;box-sizing:border-box;flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--glyph-edge);border-radius:11px;background:linear-gradient(145deg,var(--glyph-bg),#172637);color:var(--glyph-tone);box-shadow:inset 0 1px 0 #ffffff0b}
+#overview .project-glyph.glyph-blue{--glyph-tone:#9cc9fa;--glyph-bg:#213c55;--glyph-edge:#45617a}
+#overview .project-glyph.glyph-amber{--glyph-tone:#ebca8e;--glyph-bg:#3c362b;--glyph-edge:#706044}
+#overview .project-glyph.glyph-violet{--glyph-tone:#c7b4f2;--glyph-bg:#332e50;--glyph-edge:#66587d}
+#overview .project-glyph svg{display:block;width:25px;height:25px;overflow:visible;flex:none}
+#overview .project-glyph .glyph-fill{fill:currentColor;stroke:none}
+#overview .project-glyph .glyph-accent{stroke:currentColor;stroke-width:1.85}
+#overview .project-glyph .glyph-overlay{fill:#1a2938}
+@media(max-width:600px){#overview .contribution-card .project-glyph{flex-basis:36px;width:36px;height:36px;border-radius:10px}#overview .project-glyph svg{width:23px;height:23px}#overview .contribution-card .contribution-heading:has(.project-glyph){gap:10px}}
