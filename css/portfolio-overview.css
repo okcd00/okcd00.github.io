@@ -1,10 +1,18 @@
-/* About is a compact portfolio, not a second blog or work-detail page. */
-#overview .primary-supporting,#overview .involved{align-items:stretch}
-#overview .contribution-card{display:flex;flex-direction:column;gap:8px;padding:16px}
-#overview .contribution-card .contribution-summary{min-height:0}
-#overview .contribution-card .portfolio-outcome{color:#a5e7d9;font-size:12px;line-height:1.6}
-#overview .contribution-card .button{align-self:flex-start;margin-top:auto;text-decoration:none;min-height:36px;padding:7px 12px}
-#overview .contribution-card .authors{font-size:12px;line-height:1.65}
-#overview .primary-supporting{margin:0 0 16px}
+/* Compact portfolio cards: distinct metadata, title, description, outcome and action. */
+#overview .primary-supporting,#overview .involved{align-items:stretch;gap:18px}
+#overview .contribution-card{display:flex;flex-direction:column;gap:12px;padding:20px;min-width:0}
+#overview .contribution-card h3{margin:0;font-size:16px;line-height:1.55;font-weight:650;overflow-wrap:anywhere}
+#overview .contribution-card .contribution-heading{align-items:flex-start;gap:10px;margin:0}
+#overview .contribution-card .contribution-mark{flex:none}
+#overview .contribution-card p{margin:0;font-size:13px;line-height:1.75}
+#overview .contribution-card .contribution-summary{min-height:0;color:#b5c9da}
+#overview .contribution-card .paper-meta{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:7px;min-width:0;margin:0}
+#overview .contribution-card .paper-meta .venue{font-size:11px;line-height:1.5;letter-spacing:.2px}
+#overview .contribution-card .role-label{align-self:flex-start;display:inline-flex;max-width:100%;width:fit-content;padding:3px 8px;margin:0;border:1px solid #41576c;border-radius:6px;color:#c2d7e5;background:#263a4d88;font-size:11px;line-height:1.4;font-weight:500}
+#overview .contribution-card .paper-meta .role-label{align-self:center;margin:0}
+#overview .contribution-card .portfolio-outcome{color:#a5e7d9;font-size:12px;line-height:1.7;font-weight:550;border-left:2px solid #74c8b180;padding:2px 0 2px 10px;margin:2px 0 0}
+#overview .contribution-card .authors{font-size:12px;line-height:1.8;color:#a8bdd0}
+#overview .contribution-card .button{align-self:flex-start;margin-top:auto;text-decoration:none;min-height:38px;padding:8px 12px}
+#overview .primary-supporting{margin:0 0 18px}
 #research-timeline-frame{border-radius:14px}
-@media(max-width:600px){#overview .contribution-card{padding:14px}#overview .primary-supporting{margin-bottom:12px}}
+@media(max-width:600px){#overview .contribution-card{padding:16px;gap:11px}#overview .primary-supporting,#overview .involved{gap:12px}#overview .primary-supporting{margin-bottom:14px}#overview .contribution-card .paper-meta{column-gap:10px;row-gap:7px}}
