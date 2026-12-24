@@ -295,6 +295,8 @@ function updateWindows(){
 function queueWindows(){if(!queued){queued=true;requestAnimationFrame(updateWindows)}}
 const scaleInput=$("#time-scale"), zoomIn=$("#zoom-in"), zoomOut=$("#zoom-out");
 const maxZoom=320;
+// Keep a deliberately selected career stage through zoom, including when all years fit.
+let zoomAnchorYear=null, anchorScrollLeft=0;
 const readStep=()=>parseFloat(getComputedStyle(scroll).getPropertyValue("--step"));
 const fieldWidth=()=>Math.max(1,scroll.clientWidth-$(".scale .label").getBoundingClientRect().width);
 const minZoom=()=>Math.max(24,Math.min(maxZoom,fieldWidth()/timeSpan));
@@ -312,7 +314,9 @@ function setTimeScale(value){
  const center=(x+width/2)/old;
  document.documentElement.style.setProperty("--step",next+"px");
  const limit=Math.max(0,scroll.scrollWidth-scroll.clientWidth);
- scroll.scrollLeft=atEnd?limit:atStart?0:Math.min(limit,Math.max(0,center*next-width/2));
+ const target=zoomAnchorYear!==null?(zoomAnchorYear-startYear)*next:atEnd?limit:atStart?0:center*next-width/2;
+ scroll.scrollLeft=Math.min(limit,Math.max(0,target));
+ if(zoomAnchorYear!==null)anchorScrollLeft=scroll.scrollLeft;
  syncZoom();queueWindows();requestAnimationFrame(drawResearchLinks);
 }
 scaleInput.addEventListener("input",()=>setTimeScale(Number(scaleInput.value)));
@@ -323,7 +327,7 @@ window.addEventListener("resize",()=>{if(readStep()<minZoom())setTimeScale(0);el
 function hideTip(){tip.hidden=true}
 function showTip(t){const r=t.getBoundingClientRect(),s=scroll.getBoundingClientRect(),left=$(".scale .label").getBoundingClientRect().right,cx=r.left+r.width/2;if(cx<left||cx>s.right)return;tip.textContent=t.dataset.tip;tip.style.left=cx+"px";tip.style.top=r.top-5+"px";tip.hidden=false}
 document.querySelectorAll(".output[data-tip]").forEach(t=>{t.addEventListener("pointerenter",e=>{if(e.pointerType!=="touch")showTip(t)});t.addEventListener("pointerleave",hideTip);t.addEventListener("focus",()=>showTip(t));t.addEventListener("blur",hideTip)});
-scroll.addEventListener("scroll",()=>{hideTip();queueWindows()},{passive:true});
+scroll.addEventListener("scroll",()=>{if(zoomAnchorYear!==null&&Math.abs(scroll.scrollLeft-anchorScrollLeft)>2){zoomAnchorYear=null;document.querySelectorAll(".jump").forEach(b=>b.setAttribute("aria-pressed","false"))}hideTip();queueWindows()},{passive:true});
 window.addEventListener("scroll",hideTip,{passive:true});window.addEventListener("resize",()=>{queueWindows();drawResearchLinks()});
 if(window.ResizeObserver){
  new ResizeObserver(queueWindows).observe(yearAxis);
@@ -332,7 +336,7 @@ if(window.ResizeObserver){
 }
 $("#sheet").addEventListener("transitionend",e=>{if(e.propertyName==="height")drawResearchLinks()});
 
-function jump(y){const step=readStep();scroll.scrollLeft=(+y-startYear)*step;document.querySelectorAll(".jump").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.year===String(y))));queueWindows()}
+function jump(y){const step=readStep();zoomAnchorYear=+y;scroll.scrollLeft=(zoomAnchorYear-startYear)*step;anchorScrollLeft=scroll.scrollLeft;document.querySelectorAll(".jump").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.year===String(y))));queueWindows()}
 function link(url,label){return url?'<a href="'+esc(url)+'" target="'+(url.startsWith(base+"/")?"_top":"_blank")+'" rel="noopener noreferrer">'+esc(label)+' ↗</a>':''}
 function describe(p,k,i,el){const item=k?p[k]?.[i]:p;if(!item)return;hideTip();const show=(kind,title,body)=>{$("#modalKind").textContent=kind;$("#modalTitle").textContent=title;$("#modalBody").innerHTML=body};if(!dlg.open)origin=el;
 if(k==="out")show(kinds[item.kind]+" · "+item.date,item.title,'<dl><dt>成果价值</dt><dd>'+esc(item.value)+'</dd></dl><div class="links">'+link(item.url,item.kind==="award"?"查看奖项详情":"进入成果详情")+'</div>'+(p.eventOnly?'<div class="modal-point-list"><button type="button" data-p="'+p.id+'">查看'+esc(p.short)+'项目摘要</button></div>':''));
