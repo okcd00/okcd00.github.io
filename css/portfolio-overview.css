@@ -16,3 +16,6 @@
 #overview .primary-supporting{margin:0 0 18px}
 #research-timeline-frame{border-radius:14px}
 @media(max-width:600px){#overview .contribution-card{padding:16px;gap:11px}#overview .primary-supporting,#overview .involved{gap:12px}#overview .primary-supporting{margin-bottom:14px}#overview .contribution-card .paper-meta{column-gap:10px;row-gap:7px}}
+/* Legacy discovery deep links are anchors, not flex children with visual spacing. */
+#overview #discovery-recall{position:relative}
+#overview #discovery-recall>span[id^="discovery-"]{position:absolute;top:0;left:0;width:0;height:0;pointer-events:none;scroll-margin-top:108px}
