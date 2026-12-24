@@ -82,3 +82,11 @@
 #overview .oss-card .compact-repo-link:hover,#overview .oss-card .oss-evidence:hover{text-decoration:underline}
 #overview .oss-note{margin-top:12px}
 @media(max-width:600px){#overview .oss-grid .oss-card{min-height:148px;padding:10px;gap:5px}#overview .oss-card .contribution-heading{gap:6px}#overview .oss-card .oss-links{gap:3px 8px}}
+
+/* GitHub stars beside each name. Numbers stay compact, with exact counts in the tooltip. */
+#overview .oss-card .contribution-heading h3{flex:1;min-width:0}
+#overview .oss-card .oss-stars{position:relative;z-index:1;flex:none;display:inline-flex;align-items:center;gap:3px;align-self:flex-start;margin-left:auto;padding:3px 0;color:#e7c985;font-size:11px;font-weight:600;line-height:1.5;font-variant-numeric:tabular-nums;white-space:nowrap;text-decoration:none}
+#overview .oss-stars svg{width:13px;height:13px;flex:none}
+#overview .oss-card .oss-stars-zero{color:#8da2b6}
+#overview .oss-card .oss-stars:hover{color:#f6d993}
+@media(max-width:600px){#overview .oss-card .contribution-heading{flex-wrap:wrap;gap:5px}#overview .oss-card .contribution-heading h3{flex:1 1 0}#overview .oss-card .oss-stars{font-size:10px;gap:2px}#overview .oss-stars svg{width:11px;height:11px}}
