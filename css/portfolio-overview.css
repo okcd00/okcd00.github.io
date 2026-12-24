@@ -1,0 +1,10 @@
+/* About is a compact portfolio, not a second blog or work-detail page. */
+#overview .primary-supporting,#overview .involved{align-items:stretch}
+#overview .contribution-card{display:flex;flex-direction:column;gap:8px;padding:16px}
+#overview .contribution-card .contribution-summary{min-height:0}
+#overview .contribution-card .portfolio-outcome{color:#a5e7d9;font-size:12px;line-height:1.6}
+#overview .contribution-card .button{align-self:flex-start;margin-top:auto;text-decoration:none;min-height:36px;padding:7px 12px}
+#overview .contribution-card .authors{font-size:12px;line-height:1.65}
+#overview .primary-supporting{margin:0 0 16px}
+#research-timeline-frame{border-radius:14px}
+@media(max-width:600px){#overview .contribution-card{padding:14px}#overview .primary-supporting{margin-bottom:12px}}

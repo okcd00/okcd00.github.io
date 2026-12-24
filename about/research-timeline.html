@@ -1,0 +1,276 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>研究脉络 · 陈点</title>
+<style>
+:root{color-scheme:dark;--bg:#0b111a;--panel:#101c29;--text:#ecf4fb;--mute:#aabed0;--line:#293949;--mint:#8fefd8;--gold:#ffe2a5;--lane:122px;--step:185px}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 76% 0,#172d3b,transparent 50rem),var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}main{max-width:1140px;margin:auto;padding:44px 24px 68px}.eyebrow{margin:0;color:var(--mint);letter-spacing:.18em;font:700 11px/1.6 system-ui}h1{margin:4px 0 3px;font-size:clamp(32px,6vw,58px);line-height:1.12}p{margin:8px 0}.lead{color:#d0e1ec;max-width:44em}.preview{font-size:12px;color:var(--mute)}.bar{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;align-items:center;margin:22px 0 10px}.legend,.quick{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.legend{color:var(--mute);font-size:12px}.legend i{font-style:normal;display:inline-flex;align-items:center;gap:5px}.legend svg{width:16px;height:16px;color:var(--gold)}.legend i:last-child svg{color:var(--mint)}button,a{touch-action:manipulation}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,.scroller:focus-visible{outline:3px solid #fff;outline-offset:2px}.jump,.close{background:#172635;border:1px solid #42586d;border-radius:8px;padding:5px 11px;min-height:38px;font-size:13px}.jump:hover,.close:hover{background:#244155}.scroller{border:1px solid var(--line);border-radius:15px;overflow:auto;background:#0d1723;scrollbar-color:#577287 #111e2c}.sheet{min-width:max-content}.scale,.lane{display:grid;grid-template-columns:var(--lane) auto}.axis,.field{position:relative;width:calc(12 * var(--step));background-image:linear-gradient(90deg, #2c3b4b 1px,transparent 1px);background-size:var(--step) 100%}.scale{border-bottom:1px solid var(--line)}.axis{display:flex;color:#adbfcc}.axis span{width:var(--step);padding:8px 6px;font-size:12px;font-variant-numeric:tabular-nums}.label{position:sticky;left:0;z-index:3;background:#12202d;border-right:1px solid #334658;padding:10px;color:#d7e6ef;font-size:13px;box-shadow:6px 0 10px #08121a55}.label small{display:block;color:#aabcce;font-size:10px;margin-top:6px}.label h2{font-size:14px;line-height:1.35;margin:4px 0}.lane+.lane{border-top:1px solid var(--line)}.field{min-height:148px}.card{position:absolute;top:calc(8px + var(--row)*130px);left:calc(var(--start)*var(--step));width:calc((var(--end) - var(--start))*var(--step));height:124px;border:1px solid var(--edge,#396b64);background:var(--card,#132d32);border-radius:10px;overflow:hidden}.card.estimate{border-style:dashed}.card .heading{height:36px;display:flex;align-items:center;gap:6px;padding:0 8px;overflow:hidden;white-space:nowrap}.heading button{position:sticky;left:8px;font-weight:740;font-size:14px;border:none;background:transparent;padding:5px 1px}.heading button:hover{text-decoration:underline}.heading small{color:var(--mute);font-size:10px}.outputs{height:38px;border-block:1px solid #92aaaf33;position:relative;background:#07151b25}.output,.point{border:1px solid transparent;color:var(--gold);background:#0d1c2699;border-radius:7px;display:grid;place-items:center;min-width:36px;height:34px;padding:4px}.output{position:absolute;left:clamp(18px,var(--x),calc(100% - 18px));top:1px;transform:translateX(-50%)}.output:hover,.point:hover{border-color:currentColor;background:#1a3448}.output svg,.point svg{height:17px;width:17px}.outputs .empty{position:absolute;left:9px;top:8px;color:#a8b9c5;font-size:11px}.points{display:flex;height:47px;align-items:center;justify-content:space-evenly;gap:3px;padding:0 3px}.point{height:38px;min-width:33px;color:var(--mint);padding:1px 4px;line-height:1.1;font-size:10px;white-space:nowrap}.point span{color:#d9efef}.key{margin:10px 0;color:var(--mute);font-size:12px}dialog{color:var(--text);background:#142432;border:1px solid #566c80;border-radius:16px;padding:22px;width:min(540px,calc(100% - 24px));max-height:85vh;overflow:auto;box-shadow:0 20px 80px #0009}dialog::backdrop{background:#070d17bd}.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}dialog h2{font-size:24px;line-height:1.2;margin:3px 0 14px}dialog dl{margin:8px 0}dialog dt{font-weight:720;color:var(--mint);margin:12px 0 2px}dialog dd{margin:0;color:#d6e4ee}a{color:var(--mint)}.links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px}.links a{font-size:13px}details.note{margin-top:16px;color:var(--mute);font-size:12px}@media(max-width:600px){:root{--lane:83px;--step:180px}main{padding:26px 12px 44px}.label{padding:8px 5px}.label h2{font-size:12px}.label small{font-size:9px}.point{min-width:34px}.output{min-width:38px}.bar{margin-top:14px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* No timeline grid or row dividers. A project stays two compact bands. */
+main{padding-top:28px}.bar{margin-top:14px}.scroller{background:#101d29}.scale,.lane+.lane{border:0}.axis,.field{background-image:none}.axis span{padding:5px 6px}.label{background:#142330;border:0;box-shadow:none;padding-top:7px}.label h2{margin:2px 0}.label small{margin-top:3px}.field{min-height:0}.card{height:64px;top:calc(4px + var(--row)*69px);border:0;background:#17343a;border-radius:8px}.card.estimate{border:0;background:#193b3f}.card.estimate .project-title::after{content:"  · 示意";color:#a7c6c6;font-size:10px;font-weight:500}.card .heading{height:30px;padding:0;position:relative;overflow:hidden}.heading .project-title{position:absolute;left:var(--title-left,6px);max-width:var(--title-width,calc(100% - 11px));font-size:12px;line-height:18px;padding:3px 1px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;top:2px}.outputs{position:absolute;inset:0;border:0;background:none;pointer-events:none;height:30px}.heading .output{position:absolute;pointer-events:auto;height:26px;min-width:28px;top:2px;left:var(--x);background:#132b34}.output svg,.point svg{width:15px;height:15px;display:block}.points{height:33px;position:relative;width:var(--view-width,100%);left:var(--view-left,0px);padding:0;gap:0;justify-content:space-around;background:none}.point{height:29px;min-width:24px;padding:1px 3px;display:inline-flex;gap:4px;font-size:10px;background:transparent;max-width:100%;overflow:hidden}.point svg{flex:none}.point span{overflow:hidden;text-overflow:ellipsis}.card[data-squeeze="icons"] .point span{display:none}.points{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));justify-items:center}.card[data-squeeze="list"] .points{grid-template-columns:1fr}.points .point.more{display:none}.card[data-squeeze="list"] .point[data-kind="points"]{display:none}.card[data-squeeze="list"] .point.more{display:inline-flex;min-width:15px;width:min(100%,28px);justify-content:center;padding:0}.tiny-tooltip{position:fixed;z-index:10;transform:translate(-50%,-100%);pointer-events:none;background:#07121e;border:1px solid #658095;color:#f4fbff;border-radius:6px;padding:3px 8px;white-space:nowrap;font-size:12px;box-shadow:0 3px 9px #0008}.tiny-tooltip[hidden]{display:none}.modal-point-list{display:grid;gap:7px;margin-top:12px}.modal-point-list button{background:#1a3443;border:0;border-radius:7px;text-align:left;padding:6px 10px}.dialog-head #close{flex:none}@media(max-width:600px){main{padding-top:21px}.label h2{font-size:11px}.label small{font-size:8px}.point{min-width:24px}.output{min-width:28px}.key{font-size:11px}}
+
+/* Short, sticky direction labels blend into their lanes. */
+:root{--lane:90px}.scale .label,.lane .label{isolation:isolate;background:none;padding:0;display:flex;align-items:center;justify-content:flex-start;box-shadow:none}.scale .label{font-size:11px;padding-left:9px;color:#a8becb}.scale .label::before,.lane .label::before{content:"";position:absolute;inset:0 -18px 0 0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#152b37 0%,#152b37 52%,rgba(21,43,55,.68) 75%,transparent 100%)}.lane .label::before{background:linear-gradient(90deg,var(--lane-tint,#16333a) 0%,var(--lane-tint,#16333a) 50%,var(--lane-soft,rgba(22,51,58,.66)) 75%,transparent 100%)}.lane:nth-child(3n){--lane-tint:#192a40;--lane-soft:#192a40aa}.lane:nth-child(3n+1){--lane-tint:#2e2a3c;--lane-soft:#2e2a3caa}.lane .label h2{margin:0;position:sticky;top:0;align-self:flex-start;padding:7px 2px 0 5px}.direction-link{border:0;background:none;color:#e2f1f4;border-radius:6px;display:inline-flex;align-items:center;gap:4px;padding:4px 2px;min-height:34px;white-space:nowrap;font-size:12px;font-weight:720;line-height:1.1}.direction-link:hover,.direction-link:focus-visible{background:#cee9ff1d}.direction-link svg{width:15px;height:15px;flex:none;color:#a2ebda}.lane:nth-child(3) .direction-link svg{color:#a9d2ff}.lane:nth-child(4) .direction-link svg{color:#e0c6fb}.direction-full{font-size:12px;color:var(--mute)}@media(max-width:600px){:root{--lane:73px}.lane .label h2{padding:6px 0 0 3px}.direction-link{gap:3px;font-size:11px;padding:3px 1px}.direction-link svg{width:13px;height:13px}.scale .label{padding-left:6px}}
+
+.field .outcome{position:absolute;left:calc(var(--when)*var(--step));top:calc(6px + var(--row)*69px);z-index:2;min-width:28px;height:26px;transform:translateX(-50%);background:#142c36}.field .outcome:hover{border-color:currentColor}
+.card.ongoing::after{content:"";position:absolute;right:0;top:0;width:5px;height:100%;background:linear-gradient(90deg,transparent,#83d1c455);pointer-events:none}
+.field .group-marker{display:flex;align-items:center;justify-content:center;gap:2px;min-width:32px;padding:2px 3px;font-size:10px}
+.group-marker svg{width:13px}
+.undated{position:sticky;left:var(--lane);width:var(--field-view,280px);display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;padding:7px 5px 7px 10px}
+.undated button{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;max-width:100%;color:#cdeee7;background:#172f3a;border:1px solid #345360;border-radius:6px;padding:4px 6px;font-size:11px;min-height:28px}
+.undated svg{width:14px;height:14px;color:var(--mint);flex:none}
+
+
+.sheet{position:relative}
+.card{z-index:2}
+.field .outcome{z-index:3}
+.scale .label,.lane .label{z-index:5}
+#research-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.research-relation{cursor:pointer;color:#8ee7d0}
+.research-relation.merges{color:#e0b9ff}
+.relation-line,.relation-hit{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.relation-line{stroke:currentColor;stroke-width:1.8;opacity:.8;pointer-events:none}
+.research-relation.merges .relation-line{stroke-dasharray:4 4}
+.relation-junction{fill:currentColor}
+.relation-hit{stroke:transparent;stroke-width:24;pointer-events:stroke}
+.research-relation:hover .relation-line,.research-relation:focus-visible .relation-line{stroke-width:3;opacity:1}
+.legend .relation-key::before{content:"";width:15px;border-top:2px solid #8ee7d0}
+.legend .merge-key::before{border-top:2px dashed #e0b9ff}
+.research-related-label{margin:16px 0 -4px;font-size:13px;color:var(--mute)}
+
+.scroller{overflow-anchor:none}
+.lane{grid-template-rows:minmax(0,1fr);height:var(--lane-full);overflow:clip;opacity:1}
+.sheet[data-ready] .lane{transition:height 280ms cubic-bezier(.24,.68,.27,1),opacity 210ms ease}
+.lane[data-mode="nearby"],.lane[data-mode="related"]{height:calc(var(--lane-full) * .5)}
+.lane[data-mode="nearby"] .direction-link{color:#a8bdc9}
+.lane[data-mode="related"] .direction-link{color:#a2ebda}
+.lane[data-mode="hidden"]{height:0;opacity:0;pointer-events:none}
+#research-links g[data-muted="true"],#research-links g[data-muted="true"] .relation-hit,#research-links [data-off="true"]{visibility:hidden;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.sheet[data-ready] .lane{transition:none}}
+
+.dialog-head .eyebrow:empty{display:none}
+dialog .relation-summary{display:grid;grid-template-columns:clamp(52px,18vw,78px) minmax(0,1fr);gap:12px 10px;align-items:start;margin-top:8px}
+dialog .relation-summary dt{margin:6px 0 0;font-size:13px}
+.relation-summary dd{display:flex;flex-wrap:wrap;gap:6px;line-height:1.65}
+.relation-endpoint{border:1px solid #496275;background:#192f40;border-radius:8px;padding:6px 10px;min-height:36px;text-align:left;font-size:14px;color:#e8f5fb}
+.relation-endpoint:hover,.relation-endpoint:focus-visible{border-color:var(--mint);background:#214252}
+.relation-endpoint span,.relation-endpoint small{display:block}
+.relation-endpoint small{font-size:12px;color:var(--mute)}
+
+/* Embedded About component: content only, no duplicated introduction. */
+:root{background:transparent}body{background:transparent}main{max-width:none;margin:0;padding:2px 2px 10px!important}.bar{margin-top:0}.scroller{max-width:100%}.key{margin-bottom:0}.tiny-tooltip{max-width:calc(100vw - 10px);overflow:hidden;text-overflow:ellipsis}
+</style></head><body><main>
+<div class="bar"><div class="legend" id="legend"></div><nav class="quick" aria-label="按经历定位"><button type="button" class="jump" data-year="2015">本科百度实习</button><button type="button" class="jump" data-year="2016">读博&amp;课题组创业</button><button type="button" class="jump" data-year="2023">入职阿里</button></nav></div>
+<div class="scroller" tabindex="0" role="region" aria-label="研究甘特图，可横向滚动"><div class="sheet" id="sheet"></div></div><p class="key">左右滑动浏览。条块表示工作阶段；只标年份的成果按年显示。泳道随时间窗收拢。点按连线查看研究接续。</p><noscript>互动图表需要启用 JavaScript。</noscript></main>
+<div id="out-tip" class="tiny-tooltip" role="tooltip" hidden></div><dialog id="detail" aria-labelledby="modalTitle"><div class="dialog-head"><div><p class="eyebrow" id="modalKind"></p><h2 id="modalTitle"></h2></div><button type="button" class="close" id="close">关闭</button></div><div id="modalBody"></div></dialog>
+<script>
+"use strict";
+const I={award:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v5m-4 2h8"/>',paper:'<path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h8"/>',report:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8m-8 4h8m-8 4h4"/>',release:'<path d="M12 2v12m-4-4 4 4 4-4M4 15v5h16v-5"/>',weather:'<path d="M8 16H5a3 3 0 0 1 0-6h1a5 5 0 0 1 10-1h1a4 4 0 0 1 0 8h-5M10 16l-2 5"/>',tree:'<path d="M12 5v5m-7 4v-4h14v4"/><circle cx="12" cy="4" r="2"/><rect x="3" y="14" width="4" height="5"/><rect x="17" y="14" width="4" height="5"/>',recall:'<circle cx="10" cy="10" r="5"/><path d="m14 14 6 6M8 10h4"/>',hybrid:'<path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 4 9 5 9-5"/>',experts:'<circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m11 7-5 9m7-9 5 9M7 18h10"/>',db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v13c0 4 16 4 16 0V5M4 11c0 4 16 4 16 0"/>',scan:'<path d="M4 8V4h4m8 0h4v4m0 8v4h-4m-8 0H4v-4m4-4h8"/>',pen:'<path d="m5 15 11-11 4 4L9 19l-5 1zm8-8 4 4"/>'};
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>';
+const d=(year,month=1,day=1)=>{const a=Date.UTC(year,0),b=Date.UTC(year+1,0);return year+(Date.UTC(year,month-1,day)-a)/(b-a)};
+const base="https://dian.host";
+const lanes=[{"title":"Agent 引导的推荐","en":"Agent-guiding Recommendation","tag":"AgentRec","symbol":"experts","summary":"把用户表达的偏好与实时意图转成推荐动作或可调整的策略。","detail":"https://dian.host/about/cd_agentrec.html","projects":[{"id":"agent","title":"Agent 引导的推荐","short":"Agent 引导的推荐","date":"2026–至今","start":2026,"end":2026.9616438356165,"route":"基于用户画像、长期兴趣与实时意图，支持用户表达和推荐策略响应。","url":"https://dian.host/about/cd_agentrec.html","points":[{"title":"用户画像","kind":"tree","phase":"2023–至今","summary":"基于历史行为归纳用户属性与长期兴趣，为推荐提供上下文。","url":"https://dian.host/about/cd_agentrec.html#profile"},{"title":"实时意图","kind":"recall","phase":"2024–至今","summary":"从近期行为捕捉用户需求变化。","url":"https://dian.host/about/cd_agentrec.html#intent"}],"out":[{"title":"Interactive Recommendation Agent with Active User Commands","short":"KDD · RecBot","date":"2026","time":2026.5,"kind":"paper","value":"用解析与规划两个 Agent 将自然语言指令转成结构化偏好和推荐工具调用。","url":"https://dian.host/about/papers/recbot.html"},{"title":"DREAM Technical Report","short":"DREAM","date":"2026-08-10","time":2026.6054794520549,"kind":"report","value":"通过端云协同识别意图，由分层 Meta Engine 将意图转为推荐策略参数。陈点为报告核心贡献者。","url":"https://dian.host/about/papers/dream.html"}],"ongoing":true,"chartTitle":"Agent 推荐","urlLabel":"进入项目详情"}]},{"title":"大模型商品推荐","en":"LLM for Product Recommendation","tag":"LLM4Rec","symbol":"hybrid","summary":"2023–至今。利用大模型理解行为与需求，连接商品标签、发现性召回和多专家推荐。","detail":"https://dian.host/about/cd_discovery.html","projects":[{"id":"v1","title":"认知推荐 V1 · 发现性召回","short":"认知推荐 V1","date":"2023.08–2025.07","start":2023.5808219178082,"end":2025.5753424657535,"route":"从天气与时令商品需求推断，发展为大模型生成自然语言标签以支持发现性召回。","url":"https://dian.host/about/cd_discovery.html","urlLabel":"进入项目详情","out":[{"title":"RecGPT Technical Report","short":"RecGPT V1","date":"2025-07-30","time":2025.5753424657535,"kind":"report","value":"将长期兴趣挖掘、商品标签生成、向量召回与推荐解释接入同一套工业推荐链路。","url":"https://dian.host/about/papers/recgpt-report.html"},{"title":"天气与节气召回上线","short":"天气召回上线","date":"2023 年双十一","time":2023.8328767123287,"kind":"release","value":"面向天气与时令的发现性商品召回。","url":"https://dian.host/about/cd_discovery.html#weather"},{"title":"Bursting Filter Bubble: Enhancing Serendipity Recommendations with Aligned Large Language Models","short":"KDD · SerAL","date":"2025","time":2025.5,"kind":"paper","value":"通过分层画像和人类偏好对齐，利用大模型发现有新颖性且相关的商品。","url":"https://dian.host/about/papers/seral.html"},{"title":"RecGPT: A User Intent-Centric Next-Generation LLM-Powered Recommender System in Industrial Practice","short":"ACM TOIS · RecGPT","date":"2026","time":2026.5,"kind":"paper","value":"将长期兴趣、标签生成、召回和解释组成以用户意图为中心的推荐链路。","url":"https://dian.host/about/papers/recgpt-tois.html"}],"points":[{"title":"天气与时令","kind":"weather","summary":"从城市天气和时令发现商品需求。","url":"https://dian.host/about/cd_discovery.html#weather","urlLabel":"进入项目详情"},{"title":"商品品类设计","kind":"tree","summary":"将开放域商品标签映射到可检索的商品类目。","url":"https://dian.host/about/cd_discovery.html#definition","urlLabel":"进入项目详情"},{"title":"原始标签召回","kind":"recall","summary":"直接利用自然语言标签的语义进行商品召回。","url":"https://dian.host/about/cd_discovery.html#definition","urlLabel":"进入项目详情"}],"chartTitle":"认知推荐 V1"},{"id":"v2","title":"认知推荐 V2","short":"认知推荐 V2","date":"2025.12 · 技术报告","start":null,"end":null,"eventOnly":true,"route":"混合表征压缩与多专家协作的推荐架构。","url":"https://dian.host/about/cd_recgpt-v2.html","urlLabel":"进入项目详情","out":[{"title":"RecGPT-V2 Technical Report","short":"RecGPT V2","date":"2025-12-16","time":2025.9561643835616,"kind":"report","value":"介绍混合表征推理和由规划、分工、筛选组成的多专家推荐方案，以及在工业推荐中的验证。","url":"https://dian.host/about/papers/recgpt-v2.html"}],"points":[{"title":"混合表征推理","kind":"hybrid","summary":"以混合表征压缩推荐大模型输入。负责方案设计、实现与上线。","url":"https://dian.host/about/cd_recgpt-v2.html","urlLabel":"进入项目详情"},{"title":"指挥家与多专家","kind":"experts","summary":"提出多专家指挥家方案，完成标签映射、汇总排序与 Top-K 召回原型。","url":"https://dian.host/about/cd_recgpt-v2.html","urlLabel":"进入项目详情"}]},{"id":"v3","title":"RecGPT V3","short":"RecGPT V3","date":"2026.07 · 技术报告","start":null,"end":null,"route":"以持续更新的用户记忆连接历史行为与潜在意图推理。","url":"https://dian.host/about/papers/recgpt-v3.html","points":[],"out":[{"title":"RecGPT-V3 Technical Report","short":"RecGPT V3","date":"2026-07-17","time":2026.5397260273974,"kind":"report","value":"介绍用户记忆、自然语言与 Semantic ID 混合推理，以及潜在意图推理。陈点为报告核心贡献者。","url":"https://dian.host/about/papers/recgpt-v3.html"}],"eventOnly":true,"urlLabel":"查看技术报告"}]},{"title":"金融文档理解与智能复核","en":"Financial Document Understanding and Review","tag":"文档复核","symbol":"pen","summary":"从长文档清理到实体识别和中文纠错，面向金融披露文档中需要核对的文字和信息。","detail":"https://dian.host/about/cd_autodoc.html","projects":[{"id":"doc","title":"AutoDoc · 金融文档智能复核","short":"AutoDoc","date":"2016–2023","start":2016,"end":2023.5808219178082,"route":"将文本预处理、实体识别和中文纠错接入金融文档复核。","url":"https://dian.host/about/cd_autodoc.html","out":[{"title":"第七届证券期货科学技术奖 · 优秀奖","short":"行业科技奖 · 优秀奖","date":"2020-12-31 公布","time":2020.9972677595629,"kind":"award","value":"海通证券与北京庖丁科技联合申报的《金融文档智能语义分析应用》获第七届证券期货科学技术奖优秀奖。","url":"https://www.cfachina.org/aboutassociation/associationannouncement/202012/t20201231_14371.html"}],"points":[{"title":"文档预处理","kind":"scan","summary":"金融长文档文本预处理。","url":"https://dian.host/about/cd_autodoc.html"},{"title":"实体识别","kind":"scan","summary":"识别金融披露文档中的实体。","url":"https://dian.host/about/cd_autodoc.html#detail-role"},{"title":"中文纠错","kind":"pen","summary":"检测和纠正金融文档中的错别字。","url":"https://dian.host/about/cd_autodoc.html#detail-approach"},{"title":"FinDoc-Bert","kind":"hybrid","phase":"相关工程","summary":"中文金融语料语言模型。","url":"https://dian.host/about/cd_findoc-bert.html","urlLabel":"进入项目详情"},{"title":"PDFInsight","kind":"scan","phase":"模块复用","summary":"文档模型与表格语义处理。","url":"https://dian.host/about/cd_pdflux.html","urlLabel":"进入项目详情"}]},{"id":"gen-doc","title":"生成式文档复核","short":"生成式文档复核","date":"2022–2023.07","start":2022,"end":2023.5808219178082,"route":"在文档理解与复核中引入生成式模型，连接中文实体识别与纠错。","url":"https://dian.host/about/cd_autodoc.html","points":[{"title":"大模型合规判断","kind":"scan","summary":"基于大模型的合规判断。","url":"https://dian.host/about/cd_autodoc.html"}],"out":[],"urlLabel":"项目详情"}]},{"title":"中文命名实体识别","en":"Chinese Named Entity Recognition","tag":"中文 NER","symbol":"scan","summary":"拆分实体字面信息和上下文线索，提升模型面对表达变化时的稳定性。","detail":"https://dian.host/about/papers/context.html","projects":[{"id":"ner","title":"显式上下文建模","short":"显式上下文建模","date":"2019–2022 · 公开研究阶段","start":2019,"end":2023,"route":"把上下文和实体字面分别建模，再根据语境组合。","url":"https://dian.host/about/cd_autodoc.html#named-entity-recognition","points":[{"title":"分开建模两类线索","kind":"scan","summary":"显式独立建模实体字面和上下文线索。","url":"https://dian.host/about/papers/context.html"}],"out":[{"title":"为上下文显式独立建模的中文实体识别方法","short":"高技术通讯 · 中文 NER","date":"2024","time":2024.5,"kind":"paper","value":"显式建模上下文与实体字面；在保持标准测试集表现的同时改善不变性。陈点为第一作者。","url":"https://dian.host/about/papers/context.html"}]}]},{"title":"中文拼写纠正","en":"Chinese Spelling Correction","tag":"CSC","symbol":"pen","summary":"面向中文文本检测并纠正错别字，连接标注、模型训练与评测。","detail":"https://dian.host/about/cd_autodoc.html","projects":[{"id":"csc","title":"中文拼写纠正","short":"中文拼写纠正","date":"2021–2022 · 公开研究阶段","start":2021,"end":2023,"route":"以语境为依据识别中文错别字并给出替换。","url":"https://dian.host/about/cd_autodoc.html#chinese-spelling-correction","points":[{"title":"BBCM · 开源协作","kind":"pen","summary":"中文纠错开源协作。","url":"https://dian.host/about/cd_bbcm.html","urlLabel":"进入项目详情"},{"title":"Foundry","kind":"tree","phase":"相关工程","summary":"标注、训练和预测平台。","url":"https://dian.host/about/cd_foundry.html","urlLabel":"进入项目详情"}],"out":[]}]},{"title":"嵌套关系与金融因果","en":"Nested Relations and Financial Causality","tag":"关系因果","symbol":"tree","summary":"将关系之间的嵌套及语句内部的因果结构转化为可学习的表示。","detail":"https://dian.host/about/papers/nested.html","projects":[{"id":"glazer","title":"Glazer · 金融因果","short":"Glazer · 金融因果","date":"2018–2020","start":2018,"end":2021,"route":"将嵌套因果关系抽取用于金融刷报。","url":"https://dian.host/about/cd_glazer.html","points":[{"title":"金融因果挖掘","kind":"tree","summary":"金融文本嵌套因果关系抽取。","url":"https://dian.host/about/cd_glazer.html#detail-results"}],"out":[{"title":"Pairwise Causality Structure: Towards Nested Causality Mining on Financial Statements","short":"NLPCC · 因果挖掘","date":"2020","time":2020.5,"kind":"paper","value":"把多层因果结构转为文本片段之间的成对关系，连接分段与关系分类。陈点为第一作者。","url":"https://dian.host/about/papers/causality.html"}]},{"id":"nested","title":"IterativeNN · 嵌套关系","short":"IterativeNN · 嵌套关系","date":"2018–2021 · 研究方向","start":2018,"end":2022,"route":"通过有向无环图表示关系之间的嵌套结构。","url":"https://dian.host/about/papers/nested.html","points":[],"out":[{"title":"Nested Relation Extraction with Iterative Neural Network","short":"CIKM · IterativeNN","date":"2019","time":2019.5,"kind":"paper","value":"以迭代神经网络提取嵌套关系，并探索 DAG-LSTM 的并行计算。","url":"https://dian.host/about/papers/nested.html"},{"title":"Nested Relation Extraction with Iterative Neural Network","short":"FCS · IterativeNN","date":"2021 · 期刊卷期","time":2021.5,"kind":"paper","value":"期刊版本扩展了嵌套关系提取框架与实验。","url":"https://dian.host/about/papers/nested.html#journal-version"}]}]},{"title":"数据库自然语言接口","en":"Natural Language Interfaces to Databases","tag":"NLIDB","symbol":"db","summary":"把业务问题翻译成可执行 SQL。意图和槽位解析后，通过中间表示和知识库定位字段，再返回查询结果。","detail":"https://dian.host/about/cd_text2sql.html","projects":[{"id":"sql","title":"Text2SQL · 自然语言查库","short":"Text2SQL","date":"2019–2022","start":2019,"end":2023,"route":"把业务问题转换为可执行 SQL，返回查询结果。","url":"https://dian.host/about/cd_text2sql.html","out":[{"title":"2019 年度优秀课题 · 二等奖","short":"优秀课题二等奖","date":"2020-05-28 公布","time":2020.4043715846994,"kind":"award","value":"海通证券《智能数据检索引擎的研究与应用》获证券期货业金融科技研究发展中心（深圳）2019 年度优秀课题二等奖。","url":"https://stockn.xueqiu.com/06837/20210330584374.pdf#page=9"}],"points":[{"title":"架构与原型","kind":"db","summary":"自然语言查询的系统架构、原型和知识库设计。","url":"https://dian.host/about/cd_text2sql.html#detail-role"},{"title":"Quaff","kind":"recall","phase":"相关工程","summary":"语料检索工程。","url":"https://dian.host/about/cd_quaff.html","urlLabel":"进入项目详情"}]}]},{"title":"语义理解与跨模态推荐","en":"Semantic Understanding and Cross-modal Recommendation","tag":"语义推荐","symbol":"hybrid","summary":"从在线研报或线上行为中提取信号，用于投资信息分析与线下零售推荐。","detail":null,"projects":[{"id":"cdreader","title":"CDReader · 研报分析","short":"CDReader · 研报分析","date":"2015–2017","start":2015,"end":2018,"route":"采集在线研报，识别相关行业与股票并分析情感倾向。","url":"https://dian.host/about/cd_cdreader.html","points":[{"title":"采集与时间线","kind":"scan","summary":"研报采集与分析时间线。","url":"https://dian.host/about/cd_cdretainer.html","urlLabel":"进入项目详情"}],"out":[{"title":"重庆大学校级优秀毕业设计","short":"优秀毕业设计","date":"2016 届","time":2016.5,"kind":"award","value":"CDReader 对应的本科毕业设计获重庆大学 2016 届校级优秀毕业设计。","url":"https://dian.host/about/cd_cdreader.html"}],"urlLabel":"进入项目详情"},{"id":"retail","title":"线上行为与线下零售","short":"线上行为与线下零售","date":"2015–2016","start":2015,"end":2017,"route":"探索如何将在线行为用于线下零售优惠券推荐。","url":"https://dian.host/about/cd_o2otm.html","points":[{"title":"数据与成果展示","kind":"recall","summary":"研究数据分析、整理与成果展示。","url":"https://dian.host/about/cd_o2otm.html","urlLabel":"进入项目详情"}],"out":[{"title":"From Online Behaviors to Offline Retailing","short":"KDD · 跨模态推荐","date":"2016","time":2016.5,"kind":"paper","value":"百度与线下零售合作研究成果；陈点负责项目数据分析、整理与成果展示等研究支持。","url":"https://dl.acm.org/doi/abs/10.1145/2939672.2939683"}],"urlLabel":"进入项目详情"}]}];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const projects=lanes.flatMap(l=>l.projects);
+const researchLinks=[{"id":"relations-sql","type":"continues","title":"嵌套关系抽取 → Text2SQL","method":"嵌套关系研究中的自底向上抽取思路，用于 Text2SQL 的自底向上关系提取设计。","sources":[{"p":"nested","edge":"bottom","at":0.58}],"target":{"p":"sql","edge":"top","at":0.67}},{"id":"documents-profiles","type":"continues","title":"金融文档合规判断 → 用户属性判别","method":"早期基于大模型的金融文档合规性判断方法，后来用于从用户行为判别用户属性。","sources":[{"p":"gen-doc","point":0,"edge":"right","at":0.45}],"target":{"p":"agent","point":0,"edge":"bottom","at":0.29}},{"id":"language-documents","type":"merges","title":"实体识别与中文纠错 → 生成式文档复核","method":"将命名实体识别和中文拼写纠正汇入生成式文档理解与智能复核，识别披露文档中的关键实体和用字问题。","sources":[{"p":"ner","edge":"right","at":0.48},{"p":"csc","edge":"right","at":0.55}],"target":{"p":"gen-doc","edge":"right","at":0.77}}];
+const researchById=Object.fromEntries(researchLinks.map(r=>[r.id,r]));
+const nearbySpan=1; // Two half-year slices on each side of the visible window.
+function computeLaneModes(all,links,left,right,near=nearbySpan){
+ const inside=(t,a,b)=>Number.isFinite(t)&&a<=t&&t<b;
+ const span=(p,a,b)=>!p.eventOnly&&!p.undated&&p.start<b&&p.end>a;
+ const marker=(p,a,b)=>p.out.some(x=>inside(x.time,a,b));
+ const visible=new Set(all.flatMap(l=>l.projects.filter(p=>span(p,left,right)||(p.eventOnly&&marker(p,left,right))).map(p=>p.id)));
+ const connected=new Set();
+ for(const r of links){
+   if(visible.has(r.target.p))r.sources.forEach(s=>connected.add(s.p));
+   if(r.sources.some(s=>visible.has(s.p)))connected.add(r.target.p);
+ }
+ return all.map(l=>{
+   if(l.projects.some(p=>p.undated||visible.has(p.id)||marker(p,left,right)))return "full";
+   if(l.projects.some(p=>connected.has(p.id)))return "related";
+   if(l.projects.some(p=>span(p,left-near,right+near)||marker(p,left-near,right+near)))return "nearby";
+   return "hidden";
+ });
+}
+function initResearchLinks(){
+ const svg=$("#research-links");
+ const defs='<defs><marker id="arrow-cont" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8ee7d0"/></marker><marker id="arrow-merge" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#e0b9ff"/></marker></defs>';
+ svg.innerHTML=defs+researchLinks.map(r=>{
+    const merge=r.type==="merges", end=merge?'arrow-merge':'arrow-cont', count=merge?r.sources.length+1:1;
+    return '<g class="research-relation '+r.type+'" data-rel="'+r.id+'" role="button" tabindex="-1" aria-label="'+esc(r.title)+'"><title>'+esc(r.title)+'</title>'+Array.from({length:count},(_,i)=>'<path class="relation-hit"/><path class="relation-line"'+(i===count-1?' marker-end="url(#'+end+')"':'')+'/>').join("")+(merge?'<circle class="relation-junction" r="3"/>':'')+'</g>';
+ }).join("");
+}
+function drawResearchLinks(){
+ const sheet=$("#sheet"), svg=$("#research-links"), box=sheet.getBoundingClientRect();
+ const endpoint=q=>{
+   const el=document.getElementById("proj-"+q.p);
+   if(!el)return null;
+   const r=el.getBoundingClientRect(), lane=el.closest(".lane").getBoundingClientRect(), side=q.edge==="right";
+   if(lane.height<8)return null;
+   const y=side?Math.max(lane.top+3,Math.min(lane.bottom-3,r.top+q.at*r.height)):q.edge==="top"?Math.min(lane.bottom-3,r.top-2):Math.min(lane.bottom-1,r.bottom+2);
+   return {x:(side?r.right+2:r.left+q.at*r.width)-box.left,y:y-box.top,edge:q.edge};
+ };
+ const n=x=>Math.round(x*10)/10;
+ const curve=(a,b,bend=0)=>{
+   const dx=b.x-a.x,dy=b.y-a.y;
+   if(a.edge==="right"||b.edge==="right"){const push=bend||Math.max(28,Math.min(64,Math.abs(dy)*.24));return 'M '+n(a.x)+' '+n(a.y)+' C '+n(a.x+push)+' '+n(a.y)+' '+n(b.edge==="right"?b.x+push:b.x)+' '+n(b.edge==="bottom"?b.y+Math.max(25,Math.abs(dy)*.35):b.y)+' '+n(b.x)+' '+n(b.y);}
+   return 'M '+n(a.x)+' '+n(a.y)+' C '+n(a.x+dx*.30)+' '+n(a.y+Math.max(13,dy*.48))+' '+n(b.x-dx*.30)+' '+n(b.y-Math.max(13,dy*.48))+' '+n(b.x)+' '+n(b.y);
+ };
+ svg.setAttribute("viewBox",'0 0 '+sheet.offsetWidth+' '+sheet.offsetHeight);
+ for(const r of researchLinks){
+    const g=svg.querySelector('[data-rel="'+r.id+'"]'), from=r.sources.map(endpoint), to=endpoint(r.target);
+    const shown=Boolean(to&&from.some(Boolean));
+    g.dataset.muted=String(!shown);
+    g.setAttribute("aria-hidden",String(!shown));
+    g.setAttribute("tabindex",shown?"0":"-1");
+    if(!shown)continue;
+    const merge=r.type==="merges", junction=merge?{x:Math.max(to.x,...from.filter(Boolean).map(a=>a.x))+33,y:to.y+31,edge:"junction"}:null;
+    const paths=merge?[...from.map(a=>a?curve(a,junction,38):null),curve(junction,to,23)]:[curve(from[0],to)];
+    const pathEls=g.querySelectorAll("path");
+    paths.forEach((d,i)=>{
+      for(const el of [pathEls[2*i],pathEls[2*i+1]]){
+        el.dataset.off=String(!d);
+        if(d)el.setAttribute("d",d);else el.removeAttribute("d");
+      }
+    });
+    if(junction){const c=g.querySelector("circle");c.setAttribute("cx",n(junction.x));c.setAttribute("cy",n(junction.y));}
+ }
+}
+
+I.group='<rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 9h6m-6 4h6m7-2v10H9"/>'; const kinds={paper:"论文",report:"技术报告",release:"上线／发布",award:"奖项"};
+$("#legend").innerHTML='<i>'+icon("paper")+'论文</i><i>'+icon("report")+'技术报告</i><i>'+icon("release")+'上线／发布</i><i>'+icon("award")+'奖项</i><i>'+icon("hybrid")+'研究点</i><i class="relation-key">方法延续</i><i class="relation-key merge-key">研究汇合</i>';
+function layout(ps){
+ const end=[];
+ return ps.filter(p=>!p.undated).map(p=>({p,from:p.eventOnly?Math.min(...p.out.map(x=>x.time))-.13:p.start,to:p.eventOnly?Math.max(...p.out.map(x=>x.time))+.13:p.end})).sort((a,b)=>a.from-b.from).map(({p,from,to})=>{let row=end.findIndex(v=>v<=from);if(row<0)row=end.length;end[row]=to;return {p,row}});
+}
+const groups=[];
+function outcomesFor(items){
+ const rows=new Map();
+ for(const entry of items){if(!rows.has(entry.row))rows.set(entry.row,[]);rows.get(entry.row).push(entry)}
+ return [...rows].map(([row,items])=>{
+   const bundles=[];
+   const sorted=items.flatMap(({p})=>p.out.map((x,i)=>({p,x,i}))).sort((a,b)=>a.x.time-b.x.time);
+   for(const r of sorted){
+     if(bundles.length && r.x.time-bundles.at(-1).at(-1).x.time<.196) bundles.at(-1).push(r);
+     else bundles.push([r]);
+   }
+   return bundles.map(bundle=>{
+     const [{p,x,i}]=bundle, dateStyle=' style="--when:'+(x.time-2015)+';--row:'+row+'"';
+     if(bundle.length===1)return '<button type="button" class="outcome output" data-p="'+p.id+'" data-kind="out" data-index="'+i+'" data-tip="'+esc(x.short||x.title)+'"'+dateStyle+' aria-label="'+esc(x.date+' '+kinds[x.kind]+'：'+x.title)+'">'+icon(x.kind)+'</button>';
+     const j=groups.push(bundle)-1;
+     return '<button type="button" class="outcome output group-marker" data-group="'+j+'" data-projects="'+bundle.map(r=>r.p.id).join(" ")+'" data-tip="'+esc(bundle.map(r=>r.x.short||r.x.title).join(" / "))+'"'+dateStyle+' aria-label="'+bundle.length+' 项成果">'+icon(bundle.every(r=>r.x.kind===x.kind)?x.kind:"group")+'<span>'+bundle.length+'</span></button>';
+   }).join("");
+ }).join("");
+}
+function card(p,row){
+if(p.eventOnly)return '';
+return '<article id="proj-'+p.id+'" class="card '+(p.ongoing?'ongoing':'')+'" data-n="'+p.points.length+'" style="--n:'+p.points.length+';--start:'+(p.start-2015)+';--end:'+(p.end-2015)+';--row:'+row+'"><div class="heading"><button class="project-title '+(p.out.length?'has-result':'')+'" data-p="'+p.id+'" aria-label="'+esc(p.title)+'，项目摘要">'+esc(p.chartTitle||p.title)+'</button></div>'+(p.points.length?'<div class="points" role="group" aria-label="研究点">'+p.points.map((x,i)=>'<button type="button" class="point" data-p="'+p.id+'" data-kind="points" data-index="'+i+'" title="'+esc(x.title)+'" aria-label="研究点：'+esc(x.title)+'">'+icon(x.kind)+'<span>'+esc(x.title)+'</span></button>').join("")+'<button type="button" class="point more" data-p="'+p.id+'" title="全部研究点" aria-label="'+esc(p.short+'：查看全部研究点')+'">'+icon("hybrid")+'</button></div>':'')+'</article>';
+}
+$("#sheet").innerHTML='<div class="scale"><div class="label">研究方向</div><div class="axis">'+Array.from({length:12},(_,i)=>'<span>'+(i+2015)+'</span>').join("")+'</div></div>'+lanes.map((l,i)=>{
+ const a=layout(l.projects), undated=l.projects.filter(p=>p.undated);
+ const h=a.length?5+(1+Math.max(...a.map(x=>x.row)))*69:54;
+ return '<section class="lane" style="--lane-full:'+h+'px"><div class="label"><h2><button type="button" class="direction-link" data-lane="'+i+'" aria-label="'+esc(l.title+'，查看方向摘要')+'" title="'+esc(l.title)+'">'+icon(l.symbol)+'<span>'+esc(l.tag)+'</span></button></h2></div><div class="field">'+a.map(({p,row})=>card(p,row)).join("")+outcomesFor(a)+(undated.length?'<div class="undated" role="group" aria-label="'+esc(l.title)+'">'+undated.map(p=>'<button type="button" data-p="'+p.id+'">'+icon(p.points[0].kind)+'<span>'+esc(p.short)+'</span></button>').join("")+'</div>':'')+'</div></section>';
+}).join("")+'<svg id="research-links" aria-label="研究路线关联"></svg>';
+const scroll=$(".scroller"), dlg=$("#detail"), tip=$("#out-tip"); let origin;
+const cards=[...document.querySelectorAll(".card")], laneNodes=[...document.querySelectorAll(".lane")];
+const yearAxis=$(".axis");let queued=false;
+function updateLanes(left,right){
+ const axis=yearAxis.getBoundingClientRect(), step=axis.width/12;
+ if(!step||right<=left)return;
+ const modes=computeLaneModes(lanes,researchLinks,2015+(left-axis.left)/step,2015+(right-axis.left)/step);
+ laneNodes.forEach((el,i)=>{
+   const mode=modes[i];if(el.dataset.mode===mode)return;
+   const hidden=mode==="hidden";
+   if(hidden&&el.contains(document.activeElement))scroll.focus({preventScroll:true});
+   el.inert=hidden;
+   el.setAttribute("aria-hidden",String(hidden));
+   const field=el.querySelector(".field");
+   if(!hidden&&mode!=="full"&&field.contains(document.activeElement))el.querySelector(".direction-link").focus({preventScroll:true});
+   field.inert=mode!=="full";
+   el.dataset.mode=mode;
+ });
+}
+function visiblePart(card,left,right){const from=Math.max(0,left-card.left),to=Math.min(card.width,right-card.left);return [from,Math.max(0,to-from)]}
+function updateWindows(){
+ queued=false;
+ const area=scroll.getBoundingClientRect(), rail=$(".scale .label").getBoundingClientRect();
+ const left=rail.right,right=area.left+scroll.clientLeft+scroll.clientWidth;
+ scroll.style.setProperty("--field-view",Math.max(1,right-left)+"px");
+ updateLanes(left,right);
+ const rects=cards.map(c=>c.getBoundingClientRect());
+ const resultButtons=[...document.querySelectorAll(".outcome")]; const outcomes=cards.map(c=>resultButtons.filter(b=>"proj-"+b.dataset.p===c.id||(b.dataset.projects||"").split(" ").some(p=>"proj-"+p===c.id)).map(b=>b.getBoundingClientRect()).map(r=>r.left+r.width/2));
+ resultButtons.forEach(b=>{const r=b.getBoundingClientRect(),x=r.left+r.width/2;b.tabIndex=x>=left&&x<=right?0:-1});
+ cards.forEach((c,i)=>{
+  const [offset,width]=visiblePart(rects[i],left,right);
+  c.style.setProperty("--view-left",offset+"px"); c.style.setProperty("--view-width",width+"px");
+  const start=rects[i].left+offset+6, stop=rects[i].left+offset+width-5;
+  const output=outcomes[i].filter(x=>x+18>start&&x-18<stop).sort((a,b)=>a-b);
+  const spans=[]; let x=start;
+  for(const mid of output){spans.push([x,Math.min(stop,mid-19)]);x=Math.max(x,mid+19);}
+  spans.push([x,stop]);
+  const spanWidth=([a,b])=>b-a;
+  const title=spans[0]&&spanWidth(spans[0])>=72?spans[0]:spans.reduce((a,b)=>spanWidth(a)>=spanWidth(b)?a:b);
+  c.style.setProperty("--title-left",title[0]-rects[i].left+"px");
+  c.style.setProperty("--title-width",Math.max(0,spanWidth(title))+"px");
+  const count=Number(c.dataset.n);
+  c.dataset.squeeze=width<24*count?"list":width<88*count?"icons":"labels";
+  c.inert=width<15;
+  const points=c.querySelector(".points"); if(points)points.style.visibility=width<15?"hidden":"visible";
+ });
+}
+function queueWindows(){if(!queued){queued=true;requestAnimationFrame(updateWindows)}}
+function hideTip(){tip.hidden=true}
+function showTip(t){const r=t.getBoundingClientRect(),s=scroll.getBoundingClientRect(),left=$(".scale .label").getBoundingClientRect().right,cx=r.left+r.width/2;if(cx<left||cx>s.right)return;tip.textContent=t.dataset.tip;tip.style.left=cx+"px";tip.style.top=r.top-5+"px";tip.hidden=false}
+document.querySelectorAll(".output[data-tip]").forEach(t=>{t.addEventListener("pointerenter",e=>{if(e.pointerType!=="touch")showTip(t)});t.addEventListener("pointerleave",hideTip);t.addEventListener("focus",()=>showTip(t));t.addEventListener("blur",hideTip)});
+scroll.addEventListener("scroll",()=>{hideTip();queueWindows()},{passive:true});
+window.addEventListener("scroll",hideTip,{passive:true});window.addEventListener("resize",()=>{queueWindows();drawResearchLinks()});
+if(window.ResizeObserver){
+ new ResizeObserver(queueWindows).observe(yearAxis);
+ const linkGeometry=new ResizeObserver(drawResearchLinks);
+ linkGeometry.observe($("#sheet"));laneNodes.forEach(l=>linkGeometry.observe(l));
+}
+$("#sheet").addEventListener("transitionend",e=>{if(e.propertyName==="height")drawResearchLinks()});
+
+function jump(y){const step=parseFloat(getComputedStyle(scroll).getPropertyValue("--step"));scroll.scrollLeft=(+y-2015)*step;queueWindows()}
+function link(url,label){return url?'<a href="'+esc(url)+'" target="'+(url.startsWith(base+"/")?"_top":"_blank")+'" rel="noopener noreferrer">'+esc(label)+' ↗</a>':''}
+function describe(p,k,i,el){const item=k?p[k]?.[i]:p;if(!item)return;hideTip();const show=(kind,title,body)=>{$("#modalKind").textContent=kind;$("#modalTitle").textContent=title;$("#modalBody").innerHTML=body};if(!dlg.open)origin=el;
+if(k==="out")show(kinds[item.kind]+" · "+item.date,item.title,'<dl><dt>成果价值</dt><dd>'+esc(item.value)+'</dd></dl><div class="links">'+link(item.url,item.kind==="award"?"查看奖项详情":"进入成果详情")+'</div>'+(p.eventOnly?'<div class="modal-point-list"><button type="button" data-p="'+p.id+'">查看'+esc(p.short)+'项目摘要</button></div>':''));
+else if(k==="points")show("研究点 / "+p.short+(item.phase?" · "+item.phase:""),item.title,'<p>'+esc(item.summary)+'</p><div class="links">'+link(item.url,item.urlLabel||"进入对应详情")+'</div>');
+else show(p.date?"项目 / "+p.date:"项目",p.title,'<p>'+esc(p.route)+'</p><div class="modal-point-list" aria-label="本项目的研究点和成果">'+p.points.map((q,j)=>'<button type="button" data-p="'+p.id+'" data-kind="points" data-index="'+j+'">研究点 · '+esc(q.title)+'</button>').join("")+p.out.map((q,j)=>'<button type="button" data-p="'+p.id+'" data-kind="out" data-index="'+j+'">'+esc(kinds[q.kind]+' · '+(q.short||q.title))+'</button>').join("")+'</div><div class="links">'+link(p.url,p.urlLabel||"进入项目详情")+'</div>');
+if(!dlg.open)dlg.showModal();$("#close").focus()}
+function relationEndpoint(q){
+ const project=projects.find(x=>x.id===q.p), item=q.point===undefined?null:project?.points[q.point];
+ if(!project)return '';
+ return '<button type="button" class="relation-endpoint" data-p="'+project.id+'"'+(item?' data-kind="points" data-index="'+q.point+'"':'')+'><span>'+esc(item?.title||project.title)+'</span>'+(item?'<small>'+esc(project.short)+'</small>':'')+'</button>';
+}
+function describeRelation(r,el){
+ if(!r)return;hideTip();if(!dlg.open)origin=el;
+ $("#modalKind").textContent="";
+ $("#modalTitle").textContent=r.type==="merges"?"研究汇合":"方法延续";
+ $("#modalBody").innerHTML='<dl class="relation-summary"><dt>From</dt><dd>'+r.sources.map(relationEndpoint).join("")+'</dd><dt>To</dt><dd>'+relationEndpoint(r.target)+'</dd><dt>研究接续</dt><dd>'+esc(r.method)+'</dd></dl>';
+ if(!dlg.open)dlg.showModal();$("#close").focus();
+}
+function describeGroup(items,el){
+ if(!items)return;hideTip();if(!dlg.open)origin=el;
+ $("#modalKind").textContent="成果";
+ $("#modalTitle").textContent="相近日期的成果";
+ $("#modalBody").innerHTML='<div class="modal-point-list">'+items.map(({p,x,i})=>'<button type="button" data-p="'+p.id+'" data-kind="out" data-index="'+i+'">'+esc(x.date+" · "+kinds[x.kind]+" · "+(x.short||x.title))+'</button>').join("")+'</div>';
+ if(!dlg.open)dlg.showModal();$("#close").focus();
+}
+function describeLane(l,el){
+ if(!l)return;hideTip();if(!dlg.open)origin=el;
+ $("#modalKind").textContent="研究方向 / "+l.tag;
+ $("#modalTitle").textContent=l.title;
+ $("#modalBody").innerHTML='<p class="direction-full">'+esc(l.en)+'</p><dl><dt>方向摘要</dt><dd>'+esc(l.summary)+'</dd></dl><div class="modal-point-list" aria-label="该方向的项目">'+l.projects.map(q=>'<button type="button" data-p="'+q.id+'">项目 · '+esc(q.short)+'</button>').join("")+'</div><div class="links">'+link(l.detail,"查看方向详情")+'</div>';
+ if(!dlg.open)dlg.showModal();$("#close").focus();
+}
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".research-relation")){e.preventDefault();describeRelation(researchById[e.target.dataset.rel],e.target)}});
+document.addEventListener("click",e=>{const r=e.target.closest("[data-rel]");if(r){describeRelation(researchById[r.dataset.rel],r);return}const t=e.target.closest("button");if(!t)return;if(t.dataset.group!==undefined){describeGroup(groups[Number(t.dataset.group)],t);return}if(t.dataset.lane!==undefined){describeLane(lanes[Number(t.dataset.lane)],t);return}if(t.dataset.year){jump(t.dataset.year);return}if(t.dataset.p){const p=projects.find(x=>x.id===t.dataset.p);if(p)describe(p,t.dataset.kind,Number(t.dataset.index),t)}});
+$("#close").addEventListener("click",()=>dlg.close());dlg.addEventListener("click",e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}});function canFocus(el){if(!el||el.closest('[inert],[aria-hidden="true"]')||!el.getClientRects().length||getComputedStyle(el).visibility!=="visible")return false;const r=el.getBoundingClientRect();if(!scroll.contains(el))return true;return r.width>0&&r.left+r.width/2>$(".scale .label").getBoundingClientRect().right&&r.left+r.width/2<scroll.getBoundingClientRect().right}
+dlg.addEventListener("close",()=>{if(canFocus(origin)){origin.focus({preventScroll:true});return}const id=origin?.dataset.p||researchById[origin?.dataset.rel]?.target?.p;if(id){const next=document.getElementById("proj-"+id)?.querySelector(".more");if(canFocus(next)){next.focus({preventScroll:true});return}const i=lanes.findIndex(l=>l.projects.some(p=>p.id===id));const head=document.querySelector('[data-lane="'+i+'"]');if(head&&!head.closest('[inert]')){head.focus({preventScroll:true});return}}scroll.focus({preventScroll:true})});
+initResearchLinks();
+const navType=performance.getEntriesByType("navigation")[0]?.type;
+if(navType!=="back_forward"){const historical=location.hash.match(/^#(20(?:1[5-9]|2[0-6]))$/);if(historical)jump(Number(historical[1]));else if(!location.hash)scroll.scrollLeft=scroll.scrollWidth-scroll.clientWidth;}
+updateWindows();drawResearchLinks();
+// Parent About owns vertical scrolling. The iframe reports its content and dialog height.
+function reportHeight(){if(parent!==window)parent.postMessage({type:"research-timeline-height",height:Math.ceil(Math.max(document.querySelector("main").getBoundingClientRect().height,dlg.open?560:300))},location.origin)}
+const resizeObserver=new ResizeObserver(reportHeight);resizeObserver.observe(document.querySelector("main"));new MutationObserver(reportHeight).observe(dlg,{attributes:true,attributeFilter:["open"]});window.addEventListener("resize",reportHeight);reportHeight();
+requestAnimationFrame(()=>{$("#sheet").dataset.ready="true"});
+</script></body></html>
