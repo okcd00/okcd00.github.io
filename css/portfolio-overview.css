@@ -31,3 +31,21 @@
 #overview .project-glyph .glyph-accent{stroke:currentColor;stroke-width:1.85}
 #overview .project-glyph .glyph-overlay{fill:#1a2938}
 @media(max-width:600px){#overview .contribution-card .project-glyph{flex-basis:36px;width:36px;height:36px;border-radius:10px}#overview .project-glyph svg{width:23px;height:23px}#overview .contribution-card .contribution-heading:has(.project-glyph){gap:10px}}
+
+/* Five featured projects, a lighter secondary grid, and date-first chronology. */
+#overview .featured-project-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;align-items:stretch}
+#overview .featured-project-grid>.featured-project{grid-column:span 2}
+#overview .featured-project-grid>.featured-project:nth-child(4),#overview .featured-project-grid>.featured-project:nth-child(5){grid-column:span 3}
+#overview .featured-project .project-period,#overview .compact-project .project-period{font-size:11px;line-height:1.4;color:#9db5c7;font-variant-numeric:tabular-nums}
+#overview .featured-project #cognitive-v2{position:absolute;width:0;height:0;pointer-events:none}
+#overview .compact-project-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+#overview .compact-project-grid .compact-project{display:flex;flex-direction:column;gap:6px;padding:11px 12px;min-height:80px;text-decoration:none;transition:background .18s ease,border-color .18s ease}
+#overview .compact-project-grid .compact-project:hover{background:#203649}
+#overview .compact-project .contribution-heading{align-items:center;gap:7px}
+#overview .compact-project .contribution-heading h3{font-size:13px;line-height:1.35;flex:1;min-width:0}
+#overview .compact-project .project-glyph{width:29px;height:29px;flex-basis:29px;border-radius:8px}
+#overview .compact-project .project-glyph svg{width:19px;height:19px}
+#overview .compact-project .compact-arrow{font-size:12px;color:#a9bfca}
+#overview .compact-project .compact-summary{font-size:11px;color:#b5c9da;line-height:1.5}
+@media(max-width:820px){#overview .featured-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#overview .featured-project-grid>.featured-project,#overview .featured-project-grid>.featured-project:nth-child(4),#overview .featured-project-grid>.featured-project:nth-child(5){grid-column:span 1}#overview .featured-project-grid>.featured-project:last-child{grid-column:span 2}#overview .compact-project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){#overview .featured-project-grid{display:flex;flex-direction:column;gap:12px}#overview .compact-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#overview .compact-project-grid .compact-project{padding:10px;min-height:83px}#overview .compact-project .contribution-heading{gap:6px}#overview .compact-project .project-glyph{width:27px;height:27px;flex-basis:27px}#overview .compact-project .project-glyph svg{width:17px;height:17px}}
