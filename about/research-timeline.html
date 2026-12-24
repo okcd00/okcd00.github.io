@@ -66,7 +66,7 @@ p{margin:8px 0}button,a{touch-action:manipulation}button{font:inherit;color:inhe
 #proj-agent .point,#proj-recbot .point,.cognitive-lane .point{gap:2px;padding-inline:1px}
 .field>.outcome{position:absolute;left:calc(var(--when)*var(--step));top:calc(5px + var(--row)*var(--row-step));z-index:3;min-width:28px;height:22px;transform:translateX(-50%)}
 .field .heading .card-result{position:absolute;left:var(--result-left,calc(100% - 32px));top:2px;transform:none;z-index:2;width:28px;min-width:28px;height:22px;padding:2px;overflow:hidden;color:#e1c58f;background:transparent}
-.field .heading .card-result.group-marker{width:32px;min-width:32px}.group-marker{gap:2px;font-size:10px;font-variant-numeric:tabular-nums}.group-marker svg{width:13px}
+.field .heading .card-result.group-marker{width:32px;min-width:32px}.card[data-tight="true"] .heading .card-result{width:22px;min-width:22px;padding-inline:1px}.card[data-tight="true"] .heading .card-result.group-marker{width:26px;min-width:26px}.group-marker{gap:2px;font-size:10px;font-variant-numeric:tabular-nums}.group-marker svg{width:13px}
 .output:hover,.output:focus-visible{color:#fff1c7;background:#b9a47c1e}.output:focus-visible{outline-offset:-1px}
 .undated{position:sticky;left:var(--lane);width:var(--field-view,280px);display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;padding:6px}
 .undated button{display:flex;align-items:center;gap:4px;white-space:nowrap;border:1px solid var(--edge);border-radius:5px;padding:4px 6px;background:var(--fill);font-size:11px}.undated svg{width:14px;height:14px;color:var(--accent)}
@@ -89,7 +89,7 @@ dialog .relation-summary{display:grid;grid-template-columns:clamp(52px,18vw,78px
 @media(max-width:600px){:root{--lane:80px;--step:180px}.bar{gap:7px 8px}.legend{font-size:10px;gap:4px 8px}.legend svg{width:12px;height:12px}.control-cluster{justify-content:space-between;width:100%;gap:5px}.quick{gap:3px}.jump{font-size:10px;min-height:28px;padding:4px 5px}.zoom{gap:4px}.zoom .zoom-label{display:none}.zoom input{width:66px}.zoom-btn{width:25px;min-height:26px}.lane .label h2{padding-left:4px}.direction-link{font-size:10px;gap:4px}.direction-link svg{width:13px;height:13px}.scale .label{padding-left:5px}.axis span{font-size:10px}.key{font-size:10px}.card .heading .project-title{font-size:11px}dialog{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.sheet[data-ready] .lane{transition:none}}
 </style></head><body><main>
-<div class="bar"><div class="legend" id="legend"></div><div class="control-cluster"><nav class="quick" aria-label="按经历定位"><button type="button" class="jump" data-year="2015">本科百度实习</button><button type="button" class="jump" data-year="2016">读博&amp;课题组创业</button><button type="button" class="jump" data-year="2023">入职阿里</button></nav><div class="zoom" role="group" aria-label="时间轴缩放"><span class="zoom-label">时间比例</span><button type="button" class="zoom-btn" id="zoom-out" aria-label="缩小时间比例">−</button><input type="range" id="time-scale" min="0" max="100" step="1" aria-label="时间轴比例尺"><button type="button" class="zoom-btn" id="zoom-in" aria-label="放大时间比例">+</button></div></div></div>
+<div class="bar"><div class="legend" id="legend"></div><div class="control-cluster"><nav class="quick" aria-label="按经历定位"><button type="button" class="jump" data-year="2015">本科百度实习</button><button type="button" class="jump" data-year="2016">读博&amp;课题组创业</button><button type="button" class="jump" data-year="2023">入职阿里</button></nav><div class="zoom" role="group" aria-label="时间轴缩放"><span class="zoom-label">时间比例</span><button type="button" class="zoom-btn" id="zoom-out" aria-label="缩小时间比例">−</button><input type="range" id="time-scale" min="0" max="100" step="1" aria-label="时间轴比例尺" title="拖动缩放时间轴"><button type="button" class="zoom-btn" id="zoom-in" aria-label="放大时间比例">+</button></div></div></div>
 <div class="scroller" tabindex="0" role="region" aria-label="研究甘特图，可横向滚动"><div class="sheet" id="sheet"></div></div><p class="key">滑动浏览年份，拖动比例尺缩放。条块为项目，图标为研究点与成果；连线展示方法接续。</p><noscript><p>互动图表需要启用 JavaScript。研究方向与时间：</p><ul><li>基于行为的用户画像挖掘 · 2023–至今 · User Image Mining from Behaviors</li><li>实时用户意图挖掘 · 2024–至今 · Real-time User Intent Mining</li><li>Agent 引导的推荐 · 2026–至今 · Agent-guiding Recommendation</li><li>大模型商品推荐 · 2023–至今 · LLM for Product Recommendation</li><li>文档理解与智能复核 · 2016–2022 · Document Understanding and Intelligent Review</li><li>生成式文档理解与智能复核 · 2022–2023.07 · Generative Document Understanding and Intelligent Review</li><li>中文命名实体识别 · 2016–2024 · Chinese Named Entity Recognition</li><li>中文拼写错误纠正 · 2016–2023 · Chinese Spelling Error Correction</li><li>嵌套关系抽取 · 2017–2021 · Nested Relation Extraction</li><li>数据库自然语言接口 · 2018–2024 · Natural Language Interface for Databases</li><li>语义理解与跨模态推荐 · 2015–2017 · Semantic Understanding and Cross-modal Recommendation</li></ul></noscript></main>
 <div id="out-tip" class="tiny-tooltip" role="tooltip" hidden></div><dialog id="detail" aria-labelledby="modalTitle"><div class="dialog-head"><div><p class="eyebrow" id="modalKind"></p><h2 id="modalTitle"></h2></div><button type="button" class="close" id="close">关闭</button></div><div id="modalBody"></div></dialog>
 <script>
@@ -113,7 +113,7 @@ document.documentElement.style.setProperty("--span",timeSpan);
 document.documentElement.style.setProperty("--tail",timeSpan-yearCount+1);
 for(const l of lanes){for(const p of [...l.projects,...l.phases])if(p.ongoing)p.end=Math.max(p.start+.001,calendar.today);}
 const projects=lanes.flatMap(l=>l.projects);
-const researchLinks=[{"id":"relations-glazer","type":"continues","title":"嵌套关系抽取 → Glazer","method":"沿用 IterativeNN 的自底向上迭代提取方式，将底层因果关系逐步组合为嵌套因果结构，用于金融文本的因果挖掘。","sources":[{"p":"nested","point":0,"edge":"bottom","at":0.14}],"target":{"p":"glazer","point":0,"edge":"top","at":0.13}},{"id":"relations-sql","type":"continues","title":"嵌套关系抽取 → Text2SQL","method":"沿用 IterativeNN 自底向上的迭代关系提取思想，从自然语言问题中抽取查询子句，再组合为完整 SQL 查询。","sources":[{"p":"nested","edge":"bottom","at":0.47}],"target":{"p":"sql","edge":"top","at":0.2}},{"id":"documents-profiles","type":"continues","title":"金融文档合规判断 → 用户属性判别","method":"早期基于大模型的金融文档合规性判断方法，后来用于从用户行为判别用户属性。","sources":[{"p":"gen-doc","point":0,"edge":"right","at":0.45}],"target":{"p":"agent","point":0,"edge":"bottom","at":0.29}},{"id":"language-documents","type":"merges","title":"实体识别与中文纠错 → 生成式文档复核","method":"将命名实体识别和中文拼写纠正汇入生成式文档理解与智能复核，识别披露文档中的关键实体和用字问题。","sources":[{"p":"ner","edge":"right","at":0.48},{"p":"csc","edge":"right","at":0.55}],"target":{"p":"gen-doc","edge":"right","at":0.77}}];
+const researchLinks=[{"id":"relations-glazer","type":"continues","title":"嵌套关系抽取 → Glazer","method":"沿用 IterativeNN 的自底向上迭代提取方式，将底层因果关系逐步组合为嵌套因果结构，用于金融文本的因果挖掘。","sources":[{"p":"nested","point":0,"edge":"bottom","at":0.14}],"target":{"p":"glazer","point":0,"edge":"top","at":0.13}},{"id":"relations-sql","type":"continues","title":"嵌套关系抽取 → Text2SQL","method":"沿用 IterativeNN 自底向上的迭代关系提取思想，从自然语言问题中抽取查询子句，再组合为完整 SQL 查询。","sources":[{"p":"nested","edge":"right","at":0.58,"point":0}],"target":{"p":"sql","edge":"top","at":0.86,"point":1}},{"id":"documents-profiles","type":"continues","title":"金融文档合规判断 → 用户属性判别","method":"早期基于大模型的金融文档合规性判断方法，后来用于从用户行为判别用户属性。","sources":[{"p":"gen-doc","point":0,"edge":"right","at":0.45}],"target":{"p":"agent","point":0,"edge":"bottom","at":0.29}},{"id":"language-documents","type":"merges","title":"实体识别与中文纠错 → 生成式文档复核","method":"将命名实体识别和中文拼写纠正汇入生成式文档理解与智能复核，识别披露文档中的关键实体和用字问题。","sources":[{"p":"ner","edge":"right","at":0.48},{"p":"csc","edge":"right","at":0.55}],"target":{"p":"gen-doc","edge":"right","at":0.77}}];
 const researchById=Object.fromEntries(researchLinks.map(r=>[r.id,r]));
 const nearbySpan=1; // Two half-year slices on each side of the visible window.
 function computeLaneModes(all,links,left,right,near=nearbySpan){
@@ -261,13 +261,14 @@ function updateWindows(){
   const result=c.querySelector(".card-result");
   const inset=width>=44?4:1, end=offset+width-inset;
   let titleRight=end;
+  c.dataset.tight=String(width<85);
   if(result){
-   const buttonWidth=result.classList.contains("group-marker")?32:28;
-   const show=width>=buttonWidth+2*inset+12;
+   const tight=c.dataset.tight==="true", buttonWidth=result.classList.contains("group-marker")?(tight?26:32):(tight?22:28);
+   const show=width>=buttonWidth+2*inset+18;
    result.style.visibility=show?"visible":"hidden";
    result.tabIndex=show?0:-1;
    if(show){
-    const minTitle=Math.min(62,Math.max(12,width-buttonWidth-2*inset-3));
+    const minTitle=Math.min(62,Math.max(15,width-buttonWidth-2*inset-3));
     const minLeft=offset+inset+minTitle+3, maxLeft=end-buttonWidth;
     const atDate=axis.left+(Number(result.dataset.time)-2015)*step-rects[i].left-buttonWidth/2;
     const resultLeft=Math.min(maxLeft,Math.max(minLeft,atDate));
