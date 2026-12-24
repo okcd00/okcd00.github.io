@@ -90,3 +90,18 @@
 #overview .oss-card .oss-stars-zero{color:#8da2b6}
 #overview .oss-card .oss-stars:hover{color:#f6d993}
 @media(max-width:600px){#overview .oss-card .contribution-heading{flex-wrap:wrap;gap:5px}#overview .oss-card .contribution-heading h3{flex:1 1 0}#overview .oss-card .oss-stars{font-size:10px;gap:2px}#overview .oss-stars svg{width:11px;height:11px}}
+
+/* Custom, site-specific SVG marks and a compact contact grid. */
+#overview .maintained-card .contribution-heading{align-items:center;gap:9px}
+#overview .maintained-card .site-logo{--glyph-tone:#84dfd0;--glyph-bg:#1b3840;--glyph-edge:#3f6868;box-sizing:border-box;display:grid;place-items:center;flex:0 0 39px;width:39px;height:39px;border-radius:10px;border:1px solid var(--glyph-edge);background:linear-gradient(145deg,var(--glyph-bg),#172637);color:var(--glyph-tone)}
+#overview .maintained-card .site-logo.glyph-blue{--glyph-tone:#9cc9fa;--glyph-bg:#213c55;--glyph-edge:#45617a}
+#overview .maintained-card .site-logo.glyph-violet{--glyph-tone:#c7b4f2;--glyph-bg:#332e50;--glyph-edge:#66587d}
+#overview .maintained-card .site-logo.glyph-amber{--glyph-tone:#ebca8e;--glyph-bg:#3c362b;--glyph-edge:#706044}
+#overview .maintained-card .site-logo svg{width:25px;height:25px}
+#overview .maintained-card .maintained-cta{margin-top:auto}
+#overview #profiles .profiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#overview #profiles .profile{min-width:0}
+@media(min-width:901px){#overview #profiles .profile{min-height:146px;padding:16px 17px}#overview #profiles .profile-top{margin-bottom:12px}#overview #profiles .profile-icon{width:34px;height:34px}#overview #profiles .profile-icon svg{width:21px;height:21px}#overview #profiles .profile strong{font-size:15px}#overview #profiles .profile-caption{letter-spacing:.8px}}
+@media(max-width:900px){#overview #profiles .profiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+@media(max-width:600px){#overview .maintained-card .contribution-heading{flex-direction:row;align-items:center;gap:7px}#overview .maintained-card .site-logo{flex:0 0 34px;width:34px;height:34px;border-radius:9px}#overview .maintained-card .site-logo svg{width:21px;height:21px}#overview .maintained-card .contribution-summary{font-size:11px}}
+@media(max-width:350px){#overview #profiles .profiles{grid-template-columns:minmax(0,1fr)}}
