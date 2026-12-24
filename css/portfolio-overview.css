@@ -106,9 +106,17 @@
 @media(max-width:600px){#overview .maintained-card .contribution-heading{flex-direction:row;align-items:center;gap:7px}#overview .maintained-card .site-logo{flex:0 0 34px;width:34px;height:34px;border-radius:9px}#overview .maintained-card .site-logo svg{width:21px;height:21px}#overview .maintained-card .contribution-summary{font-size:11px}}
 @media(max-width:350px){#overview #profiles .profiles{grid-template-columns:minmax(0,1fr)}}
 
-/* Publication navigation: a single, compact document icon in the top-right corner. */
-#overview .contribution-card .paper-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}
-#overview .contribution-card .paper-card-head .paper-meta{flex:1 1 auto;align-self:center;min-width:0}
-#overview .contribution-card .paper-read-icon{box-sizing:border-box;flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;align-self:flex-start;margin-left:auto;border:1px solid #405c73;border-radius:10px;background:#203447;color:#b6d4e9;text-decoration:none;transition:background .18s ease,color .18s ease,border-color .18s ease}
-#overview .contribution-card .paper-read-icon svg{display:block;width:23px;height:23px;pointer-events:none}
-#overview .contribution-card .paper-read-icon:hover,#overview .contribution-card .paper-read-icon:focus-visible{background:#2b485b;color:#c7f1e8;border-color:#83bdae}
+/* Publication cards: a restrained masthead, strong title and unobtrusive detail link. */
+#overview .publication-card{gap:9px;padding:16px 18px 17px;position:relative;transition:border-color .18s ease,background .18s ease}
+#overview .publication-card:hover{border-color:#486175;background:#192a3a}
+#overview .publication-card .paper-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;min-width:0}
+#overview .publication-card .paper-card-head .paper-meta{flex:1 1 auto;align-self:center;min-width:0;column-gap:9px}
+#overview .publication-card .paper-meta .venue{font-size:11px;font-weight:650;color:#a7c9e3}
+#overview .publication-card .paper-meta .role-label{padding:2px 6px;background:#25364a50;border-color:#3a4e60;color:#aabdcf;font-size:10px}
+#overview .publication-card.role-owner .paper-meta .role-label,#overview .publication-card.role-main .paper-meta .role-label{color:#acdcd1;border-color:#3f665f;background:#24404444}
+#overview .publication-card h3{font-size:15px;line-height:1.5;font-weight:650;color:#e6edf4}
+#overview .publication-card .authors{font-size:12px;line-height:1.7;color:#a0b5c7}
+#overview .publication-card .paper-read-icon{box-sizing:border-box;flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;align-self:flex-start;margin:-3px -6px -3px 0;border:0;border-radius:8px;background:transparent;color:#8da9bd;text-decoration:none;transition:color .18s ease,background .18s ease}
+#overview .publication-card .paper-read-icon svg{display:block;width:21px;height:21px;pointer-events:none}
+#overview .publication-card .paper-read-icon:hover,#overview .publication-card .paper-read-icon:focus-visible{color:#b9ebdf;background:#25404c}
+@media(max-width:600px){#overview .publication-card{padding:14px;gap:8px}#overview .publication-card .paper-read-icon{flex-basis:40px;width:40px;height:40px;margin:-4px -4px -4px 0}}
