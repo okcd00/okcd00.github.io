@@ -105,3 +105,10 @@
 @media(max-width:900px){#overview #profiles .profiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
 @media(max-width:600px){#overview .maintained-card .contribution-heading{flex-direction:row;align-items:center;gap:7px}#overview .maintained-card .site-logo{flex:0 0 34px;width:34px;height:34px;border-radius:9px}#overview .maintained-card .site-logo svg{width:21px;height:21px}#overview .maintained-card .contribution-summary{font-size:11px}}
 @media(max-width:350px){#overview #profiles .profiles{grid-template-columns:minmax(0,1fr)}}
+
+/* Publication navigation: a single, compact document icon in the top-right corner. */
+#overview .contribution-card .paper-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}
+#overview .contribution-card .paper-card-head .paper-meta{flex:1 1 auto;align-self:center;min-width:0}
+#overview .contribution-card .paper-read-icon{box-sizing:border-box;flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;align-self:flex-start;margin-left:auto;border:1px solid #405c73;border-radius:10px;background:#203447;color:#b6d4e9;text-decoration:none;transition:background .18s ease,color .18s ease,border-color .18s ease}
+#overview .contribution-card .paper-read-icon svg{display:block;width:23px;height:23px;pointer-events:none}
+#overview .contribution-card .paper-read-icon:hover,#overview .contribution-card .paper-read-icon:focus-visible{background:#2b485b;color:#c7f1e8;border-color:#83bdae}
