@@ -11,6 +11,8 @@
 #overview .contribution-card .role-label{align-self:flex-start;display:inline-flex;max-width:100%;width:fit-content;padding:3px 8px;margin:0;border:1px solid #41576c;border-radius:6px;color:#c2d7e5;background:#263a4d88;font-size:11px;line-height:1.4;font-weight:500}
 #overview .contribution-card .paper-meta .role-label{align-self:center;margin:0}
 #overview .contribution-card .portfolio-outcome{color:#a5e7d9;font-size:12px;line-height:1.7;font-weight:550;border-left:2px solid #74c8b180;padding:2px 0 2px 10px;margin:2px 0 0}
+#overview .featured-project .portfolio-outcome a{color:inherit;text-decoration:underline;text-decoration-color:#74c8b1aa;text-underline-offset:3px}
+#overview .featured-project .portfolio-outcome a:hover,#overview .featured-project .portfolio-outcome a:focus-visible{color:#d3fff5;text-decoration-color:currentColor}
 #overview .contribution-card .authors{font-size:12px;line-height:1.8;color:#a8bdd0}
 #overview .contribution-card .button{align-self:flex-start;margin-top:auto;text-decoration:none;min-height:38px;padding:8px 12px}
 #overview .primary-supporting{margin:0 0 18px}
