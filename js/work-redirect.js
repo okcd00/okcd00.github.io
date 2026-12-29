@@ -11,8 +11,6 @@
     (link || fallback).getAttribute('href');
   if (target && target.indexOf('/about/') === 0) {
     var url = new URL(target, window.location.origin);
-    var supplied = new URL(window.location.href).searchParams.getAll('password');
-    if (supplied.length && url.pathname.startsWith('/about/cd_')) supplied.forEach(function (value) { url.searchParams.append('password', value); });
     window.location.replace(url.pathname + url.search + url.hash);
   }
 }());

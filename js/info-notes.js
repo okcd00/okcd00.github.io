@@ -2,8 +2,6 @@
 // Contextual info disclosures. Native details keeps click, touch, Enter and Space
 // available without JavaScript. Enhancement adds viewport positioning and dismissal.
 (() => {
-  const notes = [...document.querySelectorAll('details.info-note')];
-  if (!notes.length) return;
   let active = null;
   const viewport = () => {
     const v = window.visualViewport;
@@ -12,7 +10,7 @@
       height: v?.height || window.innerHeight };
   };
   function position(note) {
-    if (!note?.open) return;
+    if (!note?.isConnected || !note.open) return;
     const trigger = note.querySelector('.info-trigger');
     const panel = note.querySelector('.info-panel');
     const v = viewport(), margin = 12, gap = 8;
@@ -40,6 +38,8 @@
     active = note;
     position(note);
   }
+  function enhance(root) {
+  const notes = [...root.querySelectorAll('details.info-note:not([data-enhanced])')];
   notes.forEach(note => {
     const trigger = note.querySelector('.info-trigger');
     note.dataset.enhanced = 'true';
@@ -55,6 +55,7 @@
     });
     if (note.open) sync(note);
   });
+  }
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && active) {
       event.preventDefault();
@@ -70,6 +71,9 @@
   window.addEventListener('resize', () => position(active), { passive: true });
   window.visualViewport?.addEventListener('resize', () => position(active), { passive: true });
   window.visualViewport?.addEventListener('scroll', () => position(active), { passive: true });
+  enhance(document);
+  document.addEventListener('work-detail-unlocked', event => { if(event.detail?.region) enhance(event.detail.region); });
+  document.addEventListener('work-detail-locked', () => { active = null; });
 })();
 
 // First view favors the newest verified work, not the first historical year.

@@ -4,3 +4,13 @@
 .work-gate input{box-sizing:border-box;width:100%;max-width:24rem;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;padding:.65rem;margin:.5rem 0}
 .work-gate button{font:inherit;cursor:pointer}
 .work-gate [role=alert]{margin: .5rem 0;color:#ec8181}
+
+[data-work-locked] > :not(.work-gate){display:none!important}
+[data-work-gate]:not([data-work-locked]) > .work-gate{display:none!important}
+.work-unlocked[hidden]{display:none!important}
+.work-lock{display:block;margin:1rem auto .6rem;max-width:calc(100% - 2rem);font-size:12px;cursor:pointer}
+.star-actions{font-size:12px;line-height:1.75;color:#b0c0d0;margin:0;padding-inline-start:1.15em}
+.star-actions li+li{margin-top:.42em}
+.star-actions li::marker{color:var(--star-color)}
+@media(min-width:1000px){.star-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr)}}
+@media(max-width:800px){.star-actions{font-size:11px;line-height:1.8}}
