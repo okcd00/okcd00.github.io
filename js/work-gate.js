@@ -39,8 +39,7 @@
     submit.disabled = false;
   }
 
-  form.addEventListener("submit", async event => {
-    event.preventDefault();
+  async function unlock(password) {
     if (busy) return;
     if (!window.isSecureContext || !window.crypto?.subtle) {
       alert.textContent = "请通过 HTTPS 打开此页面后再试。";
@@ -50,7 +49,6 @@
     const attempt = ++epoch;
     submit.disabled = true;
     alert.textContent = "正在解锁…";
-    const password = input.value;
     input.value = "";
     try {
       const env = JSON.parse(script.textContent);
@@ -82,6 +80,10 @@
     } finally {
       if (attempt === epoch) { busy = false; submit.disabled = false; }
     }
+  }
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    void unlock(input.value);
   });
   region.querySelector(".work-lock").addEventListener("click", () => { lock(); input.focus(); });
   addEventListener("hashchange",scrollToAnchor);
@@ -89,8 +91,21 @@
   addEventListener("pagehide",lock);
   addEventListener("pageshow",e=>{if(e.persisted)lock();});
   const url = new URL(location.href);
+  // Password fragments are local-only and are removed before any decryption.
+  // Ordinary anchor fragments remain untouched; query passwords are stripped,
+  // never used, because query strings have already reached the host.
+  let changed = false, autoPassword = null;
   if (url.searchParams.has("password")) {
     url.searchParams.delete("password");
-    history.replaceState(null,"",url.pathname+url.search+url.hash);
+    changed = true;
   }
+  if (url.hash.startsWith("#password=")) {
+    const local = new URLSearchParams(url.hash.slice(1));
+    autoPassword = local.get("password");
+    const anchor = local.get("anchor");
+    url.hash = anchor ? encodeURIComponent(anchor) : "";
+    changed = true;
+  }
+  if (changed) history.replaceState(null,"",url.pathname+url.search+url.hash);
+  if (autoPassword) void unlock(autoPassword);
 })();
